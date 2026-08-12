@@ -1,0 +1,22 @@
+**Shogo: Mobile Armor Division Dedicated Server** (Docker / Unraid)
+
+A modernized, lightweight, web-accessible Docker container for hosting 1998 classic Shogo: Mobile Armor Division multiplayer matches via Wine, Xvfb, and noVNC.
+
+###  Quick Start (Initial Configuration) ###
+
+1. Deploy the container and map your local Shogo game folder to `/shogo/game`.
+2. Open your web browser and navigate to `http://YOUR_SERVER_IP:8080/vnc.html`.
+3. Click **Connect** to access the visual server panel.
+4. Step through the **Shogo Server Wizard** to choose your networking mode (TCP/IP), server name, and map rotation.
+
+###  Automating the Server (Bypass the Wizard Menu) ###
+
+Once you have configured your server settings for the first time, you can automate the boot process so the server starts hosting instantly on startup without requiring manual VNC clicks.
+
+* **Unraid Users:** Edit the container template and set the `SERVER_ARGS` environment variable to `-go`.
+* **Docker CLI Users:** Pass the argument directly at the end of your run command:
+  ```bash
+  docker run -d --name shogo-server -p 1234:1234/udp -p 8080:8080/tcp -v /path/to/shogo:/shogo/game yourusername/shogo-server -go
+  ```
+
+*Note: The `-go` flag instructs the LithTech engine to immediately launch using your last-saved configuration settings.*
