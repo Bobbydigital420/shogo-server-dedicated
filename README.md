@@ -21,7 +21,8 @@ Any additional arguements can also be appended to end of your docker run command
 
 **Example**
 
-```docker run -d \
+```
+  docker run -d \
   --name shogoserver \
   -p 1234:1234/tcp \
   -p 1234:1234/udp \
