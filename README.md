@@ -20,3 +20,16 @@ Once you have configured your server settings for the first time, you can automa
   ```
 
 *Note: The `-go` flag instructs the LithTech engine to immediately launch using your last-saved configuration settings.*
+
+
+**Example**
+
+```docker run -d \
+  --name shogoserver \
+  -p 1234:1234/tcp \
+  -p 1234:1234/udp \
+  -p 8080:8080/tcp \
+  -v /absolute/path/to/your/ShogoFolder:/shogo/game \
+  -e SERVER_ARGS="-go" \
+  bobbydigital420/shogo-dedicated-server:latest
+  ```
