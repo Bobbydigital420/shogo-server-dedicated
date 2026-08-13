@@ -14,12 +14,9 @@ A modernized, lightweight, web-accessible Docker container for hosting 1998 clas
 Once you have configured your server settings for the first time, you can automate the boot process so the server starts hosting instantly on startup without requiring manual VNC clicks.
 
 * **Unraid Users:** Edit the container template and set the `SERVER_ARGS` environment variable to `-go`.
-* **Docker CLI Users:** Pass the argument directly at the end of your run command:
-  ```bash
-  docker run -d --name shogo-server -p 1234:1234/udp -p 8080:8080/tcp -v /path/to/shogo:/shogo/game yourusername/shogo-server -go
-  ```
+* **Docker CLI Users:** Can pass the argument directly at the end of your run command or use the `SERVER_ARGS` environment variable.
 
-*Note: The `-go` flag instructs the LithTech engine to immediately launch using your last-saved configuration settings.*
+Any additional arguements can also be appended to end of your docker run command or this environment variable.
 
 
 **Example**
