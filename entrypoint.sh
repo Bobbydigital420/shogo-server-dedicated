@@ -26,6 +26,6 @@ echo "X-Server is ready!"
 # Move context directly into the game folder before running Wine
 cd /shogo/game
 
-# 5. Hand execution over to Wine
+# 5. Hand execution over to Wine (prefixed with ARCH_EMU_PREFIX for multi-arch runtime integrity)
 echo "Starting Shogo Dedicated Server with arguments: ${SERVER_ARGS:-None} $@"
-exec wine ShogoSrv.exe ${SERVER_ARGS:-} "$@"
+exec ${ARCH_EMU_PREFIX} wine ShogoSrv.exe ${SERVER_ARGS:-} "$@"
